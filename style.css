@@ -1,0 +1,954 @@
+/* =======================================================
+   1. Estilos Globais e Reset
+   ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+}
+a {
+    text-decoration: none;
+    color: #fff;
+}
+ul {
+    list-style: none;
+}
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+/* =======================================================
+   2. Estilos do Cabeçalho e Navegação (Corrigido)
+   ======================================================= */
+.main-header {
+    background-color: #000;
+    color: #fff;
+}
+.promo-bar {
+    text-align: center;
+    background-color: #000;
+    padding: 10px 0;
+    font-size: 14px;
+    color: #fff;
+}
+.top-nav {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #000;
+}
+.top-nav .logo h1 {
+     font-family: Arial, sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+    color: #ffc107;
+    letter-spacing: -2px;
+}
+.top-nav .search-wrapper {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: center;
+}
+.top-nav .search-bar {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    background-color: #1a1a1a;
+    border-radius: 50px;
+    overflow: hidden;
+    padding: 5px 15px;
+    border: 1px solid #333;
+    align-items: center;
+    margin: 0 auto;
+}
+.top-nav .search-bar input {
+    background: transparent;
+    border: none;
+    flex-grow: 1;
+    font-size: 16px;
+    color: #fff;
+    outline: none;
+    padding: 0;
+}
+.top-nav .search-bar input::placeholder {
+    color: #888;
+}
+.top-nav .search-bar button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    margin-left: 10px;
+}
+.top-nav .user-actions {
+    display: flex;
+    gap: 25px;
+}
+.top-nav .user-actions a {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.top-nav .user-actions i {
+    font-size: 18px;
+}
+.main-menu {
+    background-color: #000;
+    /* Linha removida daqui */
+}
+.main-menu ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px 50px;
+}
+.main-menu a {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+.main-menu a:hover {
+    color: #ffc107;
+}
+/* =======================================================
+   3. Seção de Destaque (Hero)
+   ======================================================= */
+.hero-section {
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+    height: auto;
+    width: 100%;
+}
+.hero-carousel {
+    position: relative;
+    overflow: hidden;
+    height: 600px;
+}
+.carousel-track-hero {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+.hero-banner {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+.hero-banner .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.carousel-nav-hero {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 30px;
+    padding: 10px;
+    z-index: 10;
+}
+.carousel-nav-hero.prev-hero {
+    left: 10px;
+}
+.carousel-nav-hero.next-hero {
+    right: 10px;
+}
+.carousel-dots-hero {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+.dot-hero {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+.dot-hero.active {
+    background: #ffc107;
+}
+/* =======================================================
+   4. Seção de Lançamentos
+   ======================================================= */
+.lancamentos-section {
+    padding: 60px 50px;
+    text-align: center;
+}
+.lancamentos-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.lancamentos-section h2 {
+    font-size: 30px;
+    font-weight: 900;
+}
+.lancamentos-section .section-header a {
+    font-weight: bold;
+    color: #999;
+}
+.products-carousel {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.products-carousel .carousel-nav {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 40px;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+.products-carousel .carousel-nav.prev {
+    left: 0;
+}
+.products-carousel .carousel-nav.next {
+    right: 0;
+}
+.product-card {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    padding: 15px;
+    text-align: left;
+    width: 280px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+.product-card .product-image-container {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+}
+.product-card .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.product-card .favorite-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid #fff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.product-card h3 {
+    font-size: 16px;
+    font-weight: normal;
+    margin-top: 10px;
+}
+.product-card .price {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0 5px;
+}
+.product-card .installments {
+    font-size: 12px;
+    color: #999;
+}
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    gap: 10px;
+}
+.carousel-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #333;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.carousel-dots .dot.active {
+    background-color: #ffc107;
+}
+/* =======================================================
+   5. Estilos do Rodapé
+   ======================================================= */
+.main-footer {
+    background-color: #1a1a1a;
+    padding: 30px 50px;
+    border-top: 2px solid #333;
+}
+.footer-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+.footer-info .info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.footer-info i {
+    font-size: 24px;
+    color: #ffc107;
+}
+.footer-info p {
+    font-size: 14px;
+}
+/* =======================================================
+   6. Botão Flutuante do WhatsApp
+   ======================================================= */
+.whatsapp-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: background-color 0.3s, color 0.3s; /* Adiciona a transição */
+}
+
+.whatsapp-button:hover {
+    background-color: #fff; /* Inverte a cor de fundo */
+    color: #25d366; /* Inverte a cor do ícone */
+}
+/* =======================================================
+   7. Estilos para Login e Cadastro
+   ======================================================= */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 50px 0;
+}
+.form-card {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    padding: 40px;
+    width: 400px;
+    text-align: center;
+}
+.form-card h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    background-color: #333;
+    border: 1px solid #555;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 5px;
+    outline: none;
+}
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+.form-options .forgot-password {
+    font-size: 14px;
+    color: #999;
+}
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.btn-submit:hover {
+    background-color: #e0ac00;
+}
+.switch-form-text {
+    margin-top: 20px;
+    color: #999;
+}
+.switch-form-text a {
+    color: #ffc107;
+    font-weight: bold;
+    text-decoration: underline;
+}
+/* =======================================================
+   8. Estilos para Páginas Estáticas (Sobre Nós, Contato)
+   ======================================================= */
+.static-page-content {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+.static-page-content h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.static-page-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+.contact-form {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border: 1px solid #333;
+}
+.contact-form .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.contact-form .form-group input,
+.contact-form .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: #333;
+    border: 1px solid #555;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 5px;
+    outline: none;
+}
+.contact-form .form-group textarea {
+    resize: vertical;
+}
+.contact-form .btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.contact-form .btn-submit:hover {
+    background-color: #e0ac00;
+}
+/* =======================================================
+   9. Estilos para o Modal (Pop-up de Produto)
+   ======================================================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: #111;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #444;
+    width: 90%;
+    max-width: 900px;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+.close-button {
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.close-button:hover,
+.close-button:focus {
+    color: #ffc107;
+}
+.product-details-container {
+    display: flex;
+    gap: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+    margin-bottom: 20px;
+}
+.product-image-section {
+    flex: 1;
+    text-align: center;
+}
+.modal-product-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border: 1px solid #333;
+}
+.product-info-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.modal-product-name {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+.price-section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+.modal-product-price {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffc107;
+}
+.modal-product-installments {
+    font-size: 14px;
+    color: #999;
+}
+.modal-product-description {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.product-actions {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.product-actions label {
+    display: block;
+    margin-bottom: 5px;
+}
+.product-actions select, .product-actions input {
+    background-color: #333;
+    border: 1px solid #555;
+    color: #fff;
+    font-size: 16px;
+    padding: 8px;
+}
+.add-to-cart-btn {
+    background-color: #ffc107;
+    color: #000;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px 25px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+.add-to-cart-btn:hover {
+    background-color: #e0ac00;
+}
+.product-reviews h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+.review-item {
+    background-color: #222;
+    padding: 15px;
+    border: 1px solid #333;
+    margin-bottom: 10px;
+}
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.reviewer-name {
+    font-weight: bold;
+}
+.review-stars {
+    color: #ffc107;
+}
+/* =======================================================
+   10. Estilos de Resposta para os Cards
+   ======================================================= */
+.product-card {
+    transition: transform 0.3s ease;
+}
+.hidden {
+    display: none !important;
+}
+.products-carousel {
+    overflow: hidden;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    gap: 20px;
+}
+.product-link {
+    text-decoration: none;
+    color: inherit;
+}
+/* =======================================================
+   11. Estilos para a Página do Carrinho
+   ======================================================= */
+.cart-page-content {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+.cart-page-content h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.cart-container {
+    display: flex;
+    gap: 40px;
+}
+.cart-items {
+    flex: 2;
+    background-color: #1a1a1a;
+    padding: 20px;
+    border: 1px solid #333;
+}
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #222;
+}
+.cart-item:last-child {
+    border-bottom: none;
+}
+.cart-item-image img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 1px solid #333;
+}
+.cart-item-info {
+    flex: 1;
+}
+.cart-item-info h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+.cart-item-info p {
+    font-size: 14px;
+    color: #999;
+}
+.cart-item-price {
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #ffc107;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.remove-item-btn:hover {
+    color: #e0ac00;
+}
+.cart-summary {
+    flex: 1;
+    background-color: #1a1a1a;
+    padding: 20px;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+}
+.cart-summary h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #999;
+}
+.total-line {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+}
+.checkout-btn:hover {
+    background-color: #e0ac00;
+}
+.empty-cart-message {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 20px;
+    color: #999;
+}
+/* =======================================================
+   12. Estilos para a Página de Produtos/Resultados de Busca
+   ======================================================= */
+.products-page-content {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+.products-page-content h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.products-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    justify-items: center;
+}
+.products-grid-container .product-card {
+    width: 100%;
+}
+.no-results-message {
+    font-size: 20px;
+    color: #999;
+    text-align: center;
+    margin-top: 50px;
+}
+/* =======================================================
+   13. Estilos para o Pop-up de Notificação Personalizado
+   ======================================================= */
+.custom-notification {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.notification-content {
+    background-color: #1a1a1a;
+    padding: 25px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+.notification-message {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 20px;
+}
+.notification-ok-btn {
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+    padding: 10px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.notification-ok-btn:hover {
+    background-color: #e0ac00;
+}
+/* =======================================================
+   14. Estilos para o Carrossel de Banners
+   ======================================================= */
+.hero-carousel {
+    position: relative;
+    overflow: hidden;
+    height: 600px;
+}
+.carousel-track-hero {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+.hero-banner {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+.hero-banner .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.carousel-nav-hero {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 30px;
+    padding: 10px;
+    z-index: 10;
+}
+.carousel-nav-hero.prev-hero {
+    left: 10px;
+}
+.carousel-nav-hero.next-hero {
+    right: 10px;
+}
+.carousel-dots-hero {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+.dot-hero {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+.dot-hero.active {
+    background: #ffc107;
+}
+
+/* =======================================================
+   15. Barra da Promoção do Mundial
+   ======================================================= */
+.promo-bar .destaque-promo {
+    color: #ffc107; /* Cor amarela do site */
+    font-weight: bold;
+}
+.promo-bar {
+    text-align: center;
+    background-color: #000;
+    padding: 10px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 14px;
+    color: #fff;
+}
+
+/* =======================================================
+   16. Estilos para a Página de Favoritos (Revertido e Corrigido)
+   ======================================================= */
+.favorites-page-content {
+    padding: 50px 0;
+}
+
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 50px;
+}
+
+.favorites-page-content h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.favorites-container {
+    display: grid; /* Layout de grade */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Responsivo */
+    gap: 20px; /* Espaçamento entre os cards */
+}
+
+.no-favorites-message {
+    text-align: center;
+    font-size: 20px;
+    color: #999;
+}
+
+

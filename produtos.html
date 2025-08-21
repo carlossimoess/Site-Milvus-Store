@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Milvus Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+       <div class="promo-bar">
+    <span>Promoção <b class="destaque-promo">MUNDIAL DE CLUBES 30% OFF</b> em todas as peças!</span>
+</div>
+        <div class="top-nav">
+    <div class="logo">
+    <a href="index.html"><h1>MILVUS STORE</h1></a>
+</div>
+    <div class="search-wrapper">
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+    <div class="user-actions" id="user-actions">
+        <a href="favoritos.html"><i class="far fa-star"></i> Meus Favoritos</a>
+        <a href="login.html" id="user-login-link"><i class="far fa-user"></i> Olá, faça seu login</a>
+        <a href="carrinho.html"><i class="fas fa-shopping-bag"></i></a>
+        
+    </div>
+</div>
+        </div>
+         <nav class="main-menu">
+            <ul>
+                <li><a href="index.html">PÁGINA INICIAL</a></li>
+                <li><a href="contato.html">FALE CONOSCO</a></li>
+                <li><a href="sobre-nos.html">QUEM SOMOS NÓS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="products-page-content">
+        <h1 id="products-page-title">TODOS OS PRODUTOS</h1>
+        <div class="products-grid-container" id="products-grid">
+            </div>
+        <p class="no-results-message" style="display: none;">Não foram encontrados produtos para a sua busca.</p>
+    </main>
+
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div class="product-details-container">
+                <div class="product-image-section">
+                    <img src="" alt="Imagem do Produto" class="modal-product-image">
+                </div>
+                <div class="product-info-section">
+                    <h2 class="modal-product-name"></h2>
+                    <div class="price-section">
+                        <span class="modal-product-price"></span>
+                        <span class="modal-product-installments"></span>
+                    </div>
+                    <p class="modal-product-description"></p>
+                    <div class="product-actions">
+                        <div class="size-selector">
+                            <label>Tamanho:</label>
+                            <select>
+                                <option>P</option>
+                                <option>M</option>
+                                <option>G</option>
+                                <option>GG</option>
+                            </select>
+                        </div>
+                        <div class="quantity-selector">
+                            <label>Quantidade:</label>
+                            <input type="number" value="1" min="1">
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn">ADICIONAR AO CARRINHO</button>
+                </div>
+            </div>
+            <div class="product-reviews">
+                <h3>Avaliações</h3>
+                <div class="review-item">
+                    <div class="review-header">
+                        <span class="reviewer-name">Maria S.</span>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Produto de alta qualidade, super confortável. Recomendo!"</p>
+                </div>
+                <div class="review-item">
+                    <div class="review-header">
+                        <span class="reviewer-name">João F.</span>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Chegou super rápido e a camisa é linda. Fiquei muito satisfeito com a compra!"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-notification" id="custom-notification">
+        <div class="notification-content">
+            <p class="notification-message"></p>
+            <button class="notification-ok-btn">OK</button>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-info">
+            <div class="info-item">
+                <i class="fas fa-shipping-fast"></i>
+                <p>Frete Grátis em compras acima de R$ 349,99</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-globe"></i>
+                <p>Envio internacional</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-credit-card"></i>
+                <p>Parcele em até 3x sem juros</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-qrcode"></i>
+                <p>Pague com Pix</p>
+            </div>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/" class="whatsapp-button" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script src="script.js" defer></script>
+</body>
+</html>
